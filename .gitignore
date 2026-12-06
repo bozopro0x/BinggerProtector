@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+dist/
+*_protected.exe
+*_protected.dll

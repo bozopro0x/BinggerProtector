@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Publish UI & CLI
+        run: |
+          dotnet publish src\BinggerProtector.UI\BinggerProtector.UI.csproj -c Release -o dist\app
+          dotnet publish src\BinggerProtector.CLI\BinggerProtector.CLI.csproj -c Release -o dist\app
+          Copy-Item README.md, LICENSE, CHANGELOG.md dist\app\
+          $tag = "${{ github.ref_name }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) { $tag = "v1.0.0" }
+          Compress-Archive -Path dist\app\* -DestinationPath "dist\BinggerProtector-$tag-win64.zip"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

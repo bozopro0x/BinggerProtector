@@ -1,0 +1,29 @@
+name: Build & Verify
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-dotnet:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore BinggerProtector.sln
+
+      - name: Build Release
+        run: dotnet build BinggerProtector.sln -c Release --no-restore
+
+      - name: Smoke test CLI
+        run: .\src\BinggerProtector.CLI\bin\Release\net9.0-windows\BinggerProtector.CLI.exe --inspect .\src\BinggerProtector.CLI\bin\Release\net9.0-windows\BinggerProtector.CLI.dll

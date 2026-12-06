@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>BinggerProtector</AssemblyName>
+    <RootNamespace>BinggerProtector.UI</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>BOZO</Authors>
+    <Company>BOZO</Company>
+    <Product>BinggerProtector</Product>
+    <ApplicationIcon>Assets\BinggerProtector.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\BinggerProtector.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BinggerProtector.Core\BinggerProtector.Core.csproj" />
+  </ItemGroup>
+</Project>
